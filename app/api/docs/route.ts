@@ -1,26 +1,10 @@
-import { Doc } from "@/types/doc";
 import { NextResponse } from "next/server";
+import { getDocs } from "@/lib/docs";
 
-const documentsMock: Doc[] = [
-  {
-    id: 1,
-    title: "Document 1",
-    language: "en",
-    body: "Document 1 body",
-  },
-  {
-    id: 2,
-    title: "Document 2",
-    language: "es",
-    body: "Document 2 body",
-  },
-];
-
-// GET /api/docs - Get all documents
-export function GET() {
-  return NextResponse.json(documentsMock);
+// GET /api/docs — returns all documents.
+// Next.js automatically returns 405 Method Not Allowed for any
+// HTTP method that is not explicitly exported from this file.
+export async function GET() {
+  const docs = await getDocs();
+  return NextResponse.json(docs);
 }
-
-// export function POST() {
-//   return NextResponse.json({ message: "Document created" });
-// }
